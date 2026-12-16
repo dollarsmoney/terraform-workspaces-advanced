@@ -1,0 +1,5 @@
+banner_color: "#c62828" # red
+versioning_enabled: true
+force_destroy: false # destroy refuses to delete a non-empty bucket
+extra_pages: 2
+access_logging_enabled: true

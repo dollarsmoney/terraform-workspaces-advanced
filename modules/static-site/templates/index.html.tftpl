@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>${upper(env)} · Terraform workspaces</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; margin: 0; background: #fafafa; color: #222; }
+    header { background: ${color}; color: #fff; padding: 2.5rem 2rem; }
+    header h1 { margin: 0; font-size: 3rem; letter-spacing: .05em; }
+    .badge { display: inline-block; background: rgba(0,0,0,.25); padding: .15rem .6rem; border-radius: 1rem; font-size: .9rem; }
+    main { padding: 2rem; max-width: 46rem; }
+    table { border-collapse: collapse; }
+    td { padding: .4rem 1rem .4rem 0; border-bottom: 1px solid #ddd; }
+    code { background: #eee; padding: .1rem .35rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>${upper(env)}</h1>
+%{ if is_preview ~}
+    <span class="badge">preview environment · short-lived</span>
+%{ endif ~}
+    <p>Deployed from the <code style="background:rgba(0,0,0,.2);color:#fff">${env}</code> Terraform workspace</p>
+  </header>
+  <main>
+    <p>Same code in every environment. Only <code>terraform.workspace</code> is different.</p>
+    <table>
+      <tr><td>Workspace</td><td><code>${env}</code></td></tr>
+      <tr><td>Bucket</td><td><code>${bucket}</code></td></tr>
+      <tr><td>Versioning</td><td>${versioning ? "enabled" : "disabled"}</td></tr>
+      <tr><td>Access logging</td><td>${logging ? "enabled" : "disabled"}</td></tr>
+      <tr><td>Extra pages</td><td>${length(extra_pages)}</td></tr>
+    </table>
+%{ if length(extra_pages) > 0 ~}
+    <h3>Pages that exist only in this environment</h3>
+    <ul>
+%{ for p in extra_pages ~}
+      <li><a href="/${p}">${p}</a></li>
+%{ endfor ~}
+    </ul>
+%{ endif ~}
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+banner_color: "#f9a825" # amber
+versioning_enabled: false
+force_destroy: true
+extra_pages: 1
+access_logging_enabled: false

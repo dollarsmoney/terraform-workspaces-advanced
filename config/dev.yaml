@@ -1,0 +1,6 @@
+# Loaded automatically in the "dev" workspace and in every preview workspace (pr-N).
+banner_color: "#2e7d32" # green
+versioning_enabled: false
+force_destroy: true
+extra_pages: 0
+access_logging_enabled: false
